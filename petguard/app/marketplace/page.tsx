@@ -8,12 +8,12 @@ import { Scissors, Dog, GraduationCap, Stethoscope, Home, Users } from 'lucide-r
 import { generateId } from '@/lib/utils';
 
 const services = [
-  { type: 'grooming', name: 'Grooming', icon: Scissors, color: 'blue', description: 'Professional grooming services' },
-  { type: 'walking', name: 'Walking', icon: Dog, color: 'green', description: 'Daily walks and exercise' },
-  { type: 'training', name: 'Training', icon: GraduationCap, color: 'purple', description: 'Behaviour and obedience training' },
-  { type: 'vet-consultation', name: 'Vet Consultation', icon: Stethoscope, color: 'red', description: 'Medical consultations' },
-  { type: 'boarding', name: 'Boarding', icon: Home, color: 'yellow', description: 'Safe boarding facilities' },
-  { type: 'pet-sitting', name: 'Pet Sitting', icon: Users, color: 'pink', description: 'In-home pet care' },
+  { type: 'grooming', name: 'Grooming', icon: Scissors, bgColor: 'bg-blue-100', textColor: 'text-blue-600', description: 'Professional grooming services' },
+  { type: 'walking', name: 'Walking', icon: Dog, bgColor: 'bg-green-100', textColor: 'text-green-600', description: 'Daily walks and exercise' },
+  { type: 'training', name: 'Training', icon: GraduationCap, bgColor: 'bg-purple-100', textColor: 'text-purple-600', description: 'Behaviour and obedience training' },
+  { type: 'vet-consultation', name: 'Vet Consultation', icon: Stethoscope, bgColor: 'bg-red-100', textColor: 'text-red-600', description: 'Medical consultations' },
+  { type: 'boarding', name: 'Boarding', icon: Home, bgColor: 'bg-yellow-100', textColor: 'text-yellow-600', description: 'Safe boarding facilities' },
+  { type: 'pet-sitting', name: 'Pet Sitting', icon: Users, bgColor: 'bg-pink-100', textColor: 'text-pink-600', description: 'In-home pet care' },
 ];
 
 export default function MarketplacePage() {
@@ -71,8 +71,8 @@ export default function MarketplacePage() {
                 onClick={() => setSelectedService(service.type)}
                 className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-lg transition-all text-left"
               >
-                <div className={`inline-flex p-3 rounded-lg bg-${service.color}-100 mb-4`}>
-                  <Icon className={`h-8 w-8 text-${service.color}-600`} />
+                <div className={`inline-flex p-3 rounded-lg ${service.bgColor} mb-4`}>
+                  <Icon className={`h-8 w-8 ${service.textColor}`} />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">{service.name}</h3>
                 <p className="text-gray-600">{service.description}</p>

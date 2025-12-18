@@ -24,35 +24,40 @@ export default function PremiumPage() {
       description: 'Track daily routines with checklists for water, food, activity, and more',
       icon: Calendar,
       href: '/premium/daily-care',
-      color: 'blue',
+      bgColor: 'bg-blue-100',
+      textColor: 'text-blue-600',
     },
     {
       title: 'Emergency Card',
       description: 'Create shareable emergency cards with QR codes for quick access',
       icon: Shield,
       href: '/premium/emergency-card',
-      color: 'red',
+      bgColor: 'bg-red-100',
+      textColor: 'text-red-600',
     },
     {
       title: 'Shared Care',
       description: 'Invite family members or carers to help manage your pets',
       icon: Users,
       href: '/premium/shared-care',
-      color: 'green',
+      bgColor: 'bg-green-100',
+      textColor: 'text-green-600',
     },
     {
       title: 'Expenses Tracker',
       description: 'Monitor and analyse pet-related costs',
       icon: PoundSterling,
       href: '/premium/expenses',
-      color: 'purple',
+      bgColor: 'bg-purple-100',
+      textColor: 'text-purple-600',
     },
     {
       title: 'Lost Pet Mode',
       description: 'Generate printable posters if your pet goes missing',
       icon: AlertTriangle,
       href: '/premium/lost-pet',
-      color: 'yellow',
+      bgColor: 'bg-yellow-100',
+      textColor: 'text-yellow-600',
     },
   ];
 
@@ -112,8 +117,8 @@ export default function PremiumPage() {
               const Icon = feature.icon;
               return (
                 <div key={feature.title} className="flex items-start">
-                  <div className={`p-2 rounded-lg bg-${feature.color}-100 mr-4 flex-shrink-0`}>
-                    <Icon className={`h-6 w-6 text-${feature.color}-600`} />
+                  <div className={`p-2 rounded-lg ${feature.bgColor} mr-4 flex-shrink-0`}>
+                    <Icon className={`h-6 w-6 ${feature.textColor}`} />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">{feature.title}</h3>
@@ -181,8 +186,8 @@ export default function PremiumPage() {
                 href={feature.href}
                 className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-all"
               >
-                <div className={`inline-flex p-3 rounded-lg bg-${feature.color}-100 mb-4`}>
-                  <Icon className={`h-8 w-8 text-${feature.color}-600`} />
+                <div className={`inline-flex p-3 rounded-lg ${feature.bgColor} mb-4`}>
+                  <Icon className={`h-8 w-8 ${feature.textColor}`} />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{feature.title}</h3>
                 <p className="text-gray-600 mb-4">{feature.description}</p>

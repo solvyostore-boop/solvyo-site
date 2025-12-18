@@ -22,15 +22,27 @@ export function formatCurrency(amount: number): string {
 export function calculateAge(dateOfBirth: string): string {
   const birth = new Date(dateOfBirth);
   const now = new Date();
-  const years = now.getFullYear() - birth.getFullYear();
-  const months = now.getMonth() - birth.getMonth();
+  let years = now.getFullYear() - birth.getFullYear();
+  let months = now.getMonth() - birth.getMonth();
   
-  if (years === 0) {
-    return `${months + (months === 1 ? ' month' : ' months')} old`;
+  // Adjust for negative months
+  if (months < 0) {
+    years -= 1;
+    months += 12;
   }
   
-  if (months < 0 || (months === 0 && now.getDate() < birth.getDate())) {
-    return `${years - 1} ${years - 1 === 1 ? 'year' : 'years'} old`;
+  // If years is 0, return months only
+  if (years === 0) {
+    return `${months} ${months === 1 ? 'month' : 'months'} old`;
+  }
+  
+  // Check if we need to adjust for day of month
+  if (now.getDate() < birth.getDate()) {
+    months -= 1;
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
   }
   
   return `${years} ${years === 1 ? 'year' : 'years'} old`;
